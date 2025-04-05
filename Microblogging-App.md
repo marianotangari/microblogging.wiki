@@ -58,7 +58,7 @@ Para modelar la acción de seguir a un usuario –siendo esta una relación de _
 
 # Configuración para correr la aplicación 
 
-## Docker 
+## Instalación de Docker 
 
 ### Windows 
 
@@ -68,7 +68,7 @@ Para modelar la acción de seguir a un usuario –siendo esta una relación de _
 
 [Instalación de Docker Desktop en MacOS](https://docs.docker.com/desktop/setup/install/mac-install/)
 
-## Instalación y ejecución de Microblogging App 
+## Correr Microblogging App
 
 1. Clonar el proyecto desde Github (o usando un IDE como IntelliJ). 
 2. Navegar en la consola (PowerShell en Windows, Terminal en MacOS) hasta la ubicación la raíz de la carpeta del proyecto microblogging.  
