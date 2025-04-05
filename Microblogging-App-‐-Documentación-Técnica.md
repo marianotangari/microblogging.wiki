@@ -17,11 +17,11 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 1. Redis para rápida inserción y obtención de metadata de posts. 
 2. Base de datos en memoria (H2) para la persistencia de entidades.
 3. RabbitMQ para desacoplar creación de posts y búsqueda de relaciones entre usuarios y seguidores para conformar el timeline. 
-4. La aplicación cuenta con un test de integración donde se recorre el flujo de creación de una publicación por un usuario y su posterior obtención como parte del timeline de su seguidor. 
+4. La aplicación cuenta con test unitarios (para casos particulares de manejo de errores) y con un test de integración donde se recorre el flujo de creación de una publicación por un usuario y su posterior obtención como parte del timeline de su seguidor. 
 5. Algunos desafíos técnicos no fueron abordados dado el tiempo limitado y la extensión de la aplicación. Ejemplos: 
 * Implementar partitions y replicas en RabbitMQ para robustecer el servicio ofrecido
 * Abordar el problema del caché de Redis llegando a su límite y como vaciarlo. 
-* Implementar ordenamiento del timeline de manera más confiable (por ejemplo, mediante timestamps). 
+* Implementar ordenamiento del timeline de manera confiable (por ejemplo, mediante timestamps). 
 * Integración con Swagger UI para ofrecer una herramienta de documentación y testeo de los endpoints en la misma aplicación. 
 * Añadir validaciones y restricciones adicionales al modelo de datos. 
 
