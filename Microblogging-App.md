@@ -55,24 +55,3 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 ![uala_erd_diagram (3)](https://github.com/user-attachments/assets/cfeb4f36-1c5e-436f-8ff8-6b2b2b4a62ea)
 
 Para modelar la acción de seguir a un usuario –siendo esta una relación de _Muchos-a-Muchos_– se ha utilizado una tabla intermedia `user_followers` que relaciona a dos `users` unidireccionalmente de modo que el usuario con `user_id` es seguido por el usuario con `follower_user_id`. 
-
-# Configuración para correr la aplicación 
-
-## Instalación de Docker 
-
-### Windows 
-
-[Instalación de Docker Desktop en Windows (con WSL 2)](https://learn.microsoft.com/es-es/windows/wsl/tutorials/wsl-containers)
-
-### MacOS
-
-[Instalación de Docker Desktop en MacOS](https://docs.docker.com/desktop/setup/install/mac-install/)
-
-## Correr Microblogging App
-
-1. Clonar el proyecto desde Github (o usando un IDE como IntelliJ). 
-2. Navegar en la consola (PowerShell en Windows, Terminal en MacOS) hasta la ubicación la raíz de la carpeta del proyecto microblogging.  
-3. Ejecutar el comando `docker compose up --build` para construir las imágenes y levantar los contenedores. En lo sucesivo, puede ejecutarse el comando `docker compose up -d` para levantar los contenedores.
-4. En Chrome, navegar a `http://localhost:8080/health`. Si la aplicación se encuentra corriendo, se verá el mensaje `"Application is up and running"`.
-5. Para detener Docker, desde la raíz de la carpeta del proyecto de microblogging, correr el siguiente comando: `docker compose down`. 
-6. Para correr el test de integración, con Maven instalado en su máquina local, una vez que la aplicación se encuentre corriendo en Docker, puede ejecutarse el test por consola corriendo el comando `mvn test -Dtest=CreatePostAndGetTimelineIntegrationTest` (esto puede hacerse asimismo en IntelliJ).
