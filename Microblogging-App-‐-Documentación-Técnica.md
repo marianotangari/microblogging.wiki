@@ -22,7 +22,8 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 * Implementar partitions y replicas en RabbitMQ para robustecer el servicio ofrecido
 * Abordar el problema del caché de Redis llegando a su límite y como vaciarlo. 
 * Implementar ordenamiento del timeline de manera confiable (por ejemplo, mediante timestamps). 
-* Añadir validaciones y restricciones adicionales al modelo de datos. 
+* Añadir validaciones y restricciones adicionales al modelo de datos.
+* Indexación de tablas de la base de datos relacional para optimizar búsquedas. 
 
 ## Stack de tecnologías utilizadas
 
@@ -45,6 +46,16 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 5. De manera asíncrona se consume el mensaje de la cola de RabbitMQ con la metadata de los posts.
 6. Para el user_id del creador del post, se busca en la base de datos los ids de sus seguidores. 
 7. Se guarda en Redis, para cada uno de los ids de los seguidores obtenidos, el post_id del usuario creador en una lista. 
+
+## Flujo de creación de un seguidor
+
+![user_follower_flow](https://github.com/user-attachments/assets/81d990c8-399b-40fc-9bfa-7438f3685706)
+
+1. Un usuario solicita seguir a otro con un llamado a `POST /users/follow`. 
+2. Se guarda en la base de datos la relación usuario-seguidor. 
+3. Se buscan los posts del usuario recientemente seguido. 
+4. Se inserta en el caché de Redis los posts del usuario seguido para el timeline del seguidor.
+5. Se devuelve al solicitante una respuesta confirmando que la acción de seguir al usuario fue exitosa.
 
 ## Flujo de obtención del timeline
 
