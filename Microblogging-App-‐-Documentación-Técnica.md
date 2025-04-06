@@ -12,6 +12,8 @@ De esta manera, se desacopla la creación de los posts en la base de datos relac
 
 A la hora de obtener el timeline de un usuario, solo se necesita traer los `postIds` almacenados para ese usuario en Redis y, por cada uno, obtener de la base de datos el contenido del post. De esta manera, se evitan costosas operaciones `JOIN` y de búsqueda de relaciones entre usuarios y seguidores (ya computadas previamente de manera asíncrona en el flujo de creación de un post). Si el cache de Redis no está disponible o por alguna razón se encuentra vacía la lista de `postIds` del timeline del usuario, la aplicación cuenta como mecanismo alternativo la búsqueda en la base de datos computando las relaciones entre usuarios y obteniendo los posts que correspondan a su timeline.
 
+Finalmente, un usuario no seguido hasta el momento puede haber creado posts que luego deberán formar parte del timeline de un segundo usuario que comienza a seguir al primero. En este caso, tras insertarse en la base de datos relacional el esta nueva relación de usuario-seguidor, se deben obtener los posts de este usuario seguido inmediatamente para insertarlos en el timeline del nuevo seguidor. 
+
 ###  Key Points
 
 1. Redis para rápida inserción y obtención de metadata de posts. 
@@ -21,6 +23,7 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 5. Algunos desafíos técnicos no fueron abordados dado el tiempo limitado y la extensión de la aplicación. Ejemplos: 
 * Implementar partitions y replicas en RabbitMQ para robustecer el servicio ofrecido
 * Abordar el problema del caché de Redis llegando a su límite y como vaciarlo. 
+* Paginación de búsquedas de timeline. Establecimiento de un límite máximo de posts que un timeline puede mostrar para cada usuario seguido. 
 * Implementar ordenamiento del timeline de manera confiable (por ejemplo, mediante timestamps). 
 * Añadir validaciones y restricciones adicionales al modelo de datos.
 * Indexación de tablas de la base de datos relacional para optimizar búsquedas. 
