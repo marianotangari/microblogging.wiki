@@ -14,6 +14,12 @@ A la hora de obtener el timeline de un usuario, solo se necesita traer los `post
 
 Finalmente, un usuario no seguido hasta el momento puede haber creado posts que luego deberán formar parte del timeline de un segundo usuario que comienza a seguir al primero. En este caso, tras insertarse en la base de datos relacional esta nueva relación de usuario-seguidor, se debe obtener inmediatamente los posts del nuevo usuario seguido para insertarlos en el timeline del nuevo seguidor. 
 
+## Arquitectura del proyecto 
+
+La aplicación sigue un patrón de tres capas común en aplicaciones de backend (controladores -> servicios -> repositorios), aunque con algunas particularidades. Ciertos servicios (los que exponen llamadas de Redis y RabbitMQ) son transversales a ciertas capas, razón por la que intervienen en las operaciones de los demás servicios. La naturaleza asíncrona de RabbitMQ como message broker y la existencia de un productor y de un consumidor dentro de la misma aplicación es otro ejemplo de desvío de esta arquitectura estricta de tres capas. 
+
+Dado los diferentes componentes que forman parte de la aplicación, existe una intención explícita de presentar un flujo no demasiado cargado de abstracciones, tratando de evitar el abuso de las interfaces que no sean realmente necesarias (por ejemplo, una `interface` para cada servicio con la cual se comunicarían los controladores desde la capa superior). 
+
 ###  Key Points
 
 1. Redis para rápida inserción y obtención de metadata de posts. 
@@ -24,6 +30,7 @@ Finalmente, un usuario no seguido hasta el momento puede haber creado posts que 
 * Implementar partitions y replicas en RabbitMQ para robustecer el servicio ofrecido
 * Abordar el problema del caché de Redis llegando a su límite y como vaciarlo. 
 * Paginación de búsquedas de timeline. Establecimiento de un límite máximo de posts que un timeline puede mostrar para cada usuario seguido. 
+* Implementación de arquitectura hexagonal o similares contemplando fusionar clases o capas en interfaces comunes. 
 * Implementar ordenamiento del timeline de manera confiable (por ejemplo, mediante timestamps). 
 * Añadir validaciones y restricciones adicionales al modelo de datos.
 * Indexación de tablas de la base de datos relacional para optimizar búsquedas. 
